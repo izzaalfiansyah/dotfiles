@@ -1,0 +1,67 @@
+theme = "onedarker"
+
+[editor]
+bufferline = "always"
+cursorline = true
+color-modes = true
+auto-format = true
+true-color = true
+
+[editor.soft-wrap]
+enable = true
+max-wrap = 25
+max-indent-retain = 0
+wrap-indicator = "↪ "
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "block"
+
+[editor.indent-guides]
+render = true
+
+[editor.lsp]
+display-messages = true
+display-inlay-hints = false
+
+[keys.normal]
+H = ":buffer-previous"
+L = ":buffer-next"
+
+C-p = "file_picker"
+C-s = ":w"
+
+Y = ["extend_to_line_bounds", "yank"]
+V = ["extend_to_line_bounds", "select_mode"]
+D = ["extend_to_line_bounds", "delete_selection"]
+
+C-h = "jump_view_left"
+C-j = "jump_view_down"
+C-k = "jump_view_up"
+C-l = "jump_view_right"
+
+[keys.normal.space]
+"/" = "global_search"
+b = { b = "buffer_picker", d = ":buffer-close" }
+q = ":quit"
+
+[keys.normal.space.c]
+a = "code_action"
+r = "rename_symbol"
+f = ":format"
+d = "diagnostics_picker"
+D = "workspace_diagnostics_picker"
+s = "symbol_picker"
+S = "workspace_symbol_picker"
+
+[keys.normal.space.g]
+g = [
+  ":write-all",
+  ":insert-output lazygit >/dev/tty",
+  ":redraw",
+  ":reload-all",
+]
+
+[keys.insert]
+j = { k = "normal_mode" }
