@@ -28,6 +28,7 @@ display-inlay-hints = false
 [keys.normal]
 H = ":buffer-previous"
 L = ":buffer-next"
+K = "hover"
 
 C-p = "file_picker"
 C-s = ":w"
@@ -40,6 +41,33 @@ C-h = "jump_view_left"
 C-j = "jump_view_down"
 C-k = "jump_view_up"
 C-l = "jump_view_right"
+
+"0" = "goto_line_start"
+"$" = "goto_line_end"
+
+w = ["move_next_word_start", "collapse_selection"]
+e = ["move_next_word_end", "collapse_selection"]
+b = ["move_prev_word_start", "collapse_selection"]
+
+[keys.normal.d]
+d = ["extend_to_line_bounds", "yank_main_selection_to_clipboard", "delete_selection"]
+w = ["move_next_word_start", "delete_selection"]
+e = ["move_next_word_end", "delete_selection"]
+b = ["move_prev_word_start", "delete_selection"]
+"$" = ["extend_to_line_end", "delete_selection"]
+"0" = ["extend_to_line_start", "delete_selection"]
+
+[keys.normal.y]
+y = ["extend_to_line_bounds", "yank_main_selection_to_clipboard", "collapse_selection"]
+w = ["move_next_word_start", "yank_main_selection_to_clipboard", "collapse_selection"]
+"$" = ["extend_to_line_end", "yank_main_selection_to_clipboard", "collapse_selection"]
+
+[keys.normal.c]
+c = ["extend_to_line_bounds", "delete_selection", "insert_mode"]
+w = ["move_next_word_start", "delete_selection", "insert_mode"]
+e = ["move_next_word_end", "delete_selection", "insert_mode"]
+b = ["move_prev_word_start", "delete_selection", "insert_mode"]
+"$" = ["extend_to_line_end", "delete_selection", "insert_mode"]
 
 [keys.normal.space]
 "/" = "global_search"
@@ -67,3 +95,10 @@ g = [
 
 [keys.insert]
 j = { k = "normal_mode" }
+
+[keys.select]
+"0" = "extend_to_line_start"
+"$" = "extend_to_line_end"
+d = "delete_selection"
+y = ["yank_main_selection_to_clipboard", "normal_mode"]
+c = ["delete_selection", "insert_mode"]
