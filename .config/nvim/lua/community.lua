@@ -42,5 +42,8 @@ return {
   { import = "astrocommunity.git.gitgraph-nvim" },
   { import = "astrocommunity.git.neogit" },
   { import = "astrocommunity.recipes.ai" },
+  { import = "astrocommunity.recipes.telescope-nvchad-theme" },
+  { import = "astrocommunity.recipes.picker-nvchad-theme" },
+  { import = "astrocommunity.recipes.heirline-nvchad-statusline" },
   { import = "astrocommunity.search.grug-far-nvim" },
 }
