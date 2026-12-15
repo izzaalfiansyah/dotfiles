@@ -1,0 +1,10 @@
+(require "scooter/scooter.scm")
+(require "forest/forest.scm")
+
+(forest-configure! 'left #:ignore (list ".git" "target" "__pycache__"))
+(forest-set-style! 'snacks)
+(forest-snack-circular-keybinds #t)
+(forest-set-sidebar-bg! #:focused "#1e1e2e" #:unfocused "#181825")
+(forest-set-search-color! #:focused "#89b4fa" #:unfocused "#585b70")
+(forest-set-search-color! #:always "#89b4fa")
+(forest-set-search-color! #:focused "#89b4fa" #:follow-focus? #f)

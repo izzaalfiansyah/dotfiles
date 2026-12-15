@@ -3,6 +3,10 @@ atuin init fish | source
 zoxide init fish | source
 fnm env --use-on-cd --shell fish | source
 
+if test -f "$HOME/.cargo/env.fish"
+    source "$HOME/.cargo/env.fish"
+end
+
 if command -v eza &>/dev/null
     alias rls=$(which ls)
     alias ls="$(which eza) --icons"

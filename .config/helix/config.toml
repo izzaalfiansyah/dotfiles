@@ -66,12 +66,7 @@ s = "symbol_picker"
 S = "workspace_symbol_picker"
 
 [keys.normal.space.g]
-g = [
-  ":write-all",
-  ":insert-output lazygit >/dev/tty",
-  ":redraw",
-  ":reload-all",
-]
+g = [":write-all", ":insert-output lazygit >/dev/tty", ":redraw", ":reload-all"]
 
 [keys.insert]
 j = { k = "normal_mode" }
