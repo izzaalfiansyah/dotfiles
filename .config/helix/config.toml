@@ -1,4 +1,4 @@
-theme = "onedarker"
+theme = "onedark"
 
 [editor]
 bufferline = "always"
@@ -45,6 +45,8 @@ C-l = "jump_view_right"
 "/" = "global_search"
 b = { b = "buffer_picker", d = ":buffer-close" }
 q = ":quit"
+"|" = "vsplit"
+"-" = "hsplit"
 
 [keys.normal.space.c]
 a = "code_action"
