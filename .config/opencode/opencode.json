@@ -227,6 +227,42 @@
               "text"
             ]
           }
+        },
+        "zd/gemini-3-flash": {
+          "name": "zd/gemini-3-flash",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "zd/claude-haiku-4-5": {
+          "name": "zd/claude-haiku-4-5",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "zd/gpt-5.2": {
+          "name": "zd/gpt-5.2",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         }
       }
     }
