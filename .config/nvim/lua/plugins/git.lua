@@ -7,6 +7,12 @@ return {
       "m00qek/baleia.nvim",
     },
     cmd = "Neogit",
+    opts = {
+      integrations = {
+        diffview = true,
+      },
+      diff_viewer = "diffview",
+    },
     keys = {
       { "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit" },
     },

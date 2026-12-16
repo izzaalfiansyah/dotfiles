@@ -30,17 +30,15 @@ return {
       },
     },
   },
+
+  -- nvzone
   "nvchad/volt",
+  "nvzone/menu",
+  { "nvzone/minty", cmd = { "Huefy", "Shades" } },
+
   -- Disable some conflicted plugins
-  {
-    "folke/snacks.nvim",
-    opts = {
-      dashboard = { enabled = false },
-    },
-  },
   { "folke/tokyonight.nvim", enabled = false },
   { "akinsho/bufferline.nvim", enabled = false },
   { "nvim-lualine/lualine.nvim", enabled = false },
-  { "nvim-lualine/lualine.nvim", enabled = false },
-  { "mini.icons", enabled = false },
+  { "folke/noice.nvim", enabled = false },
 }
