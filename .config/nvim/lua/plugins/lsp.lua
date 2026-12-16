@@ -1,8 +1,8 @@
 return {
   {
-    "MeanderingProgrammer/render-markdown.nvim",
+    "neovim/nvim-lspconfig",
     opts = {
-      anti_conceal = {
+      inlay_hints = {
         enabled = false,
       },
     },
