@@ -1,5 +1,5 @@
 # See the full configuration reference: https://rioterm.com/docs/config
-theme = "kanagawa"
+theme = "tokyo-night"
 copy-on-select = true
 option-as-alt = "left"
 

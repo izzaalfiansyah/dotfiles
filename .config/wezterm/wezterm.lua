@@ -1,7 +1,7 @@
 local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
-local scheme = "Kanagawa (Gogh)"
+local scheme = "rose-pine"
 
 config.color_scheme = scheme
 

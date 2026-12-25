@@ -1,13 +1,39 @@
 return {
-  { "folke/tokyonight.nvim", enabled = false },
-  { "catppuccin/nvim", enabled = false },
-  { "rose-pine/neovim", enabled = false },
-  { "EdenEast/nightfox.nvim", enabled = false },
-  { "navarasu/onedark.nvim", enabled = false },
-  { "projekt0n/github-nvim-theme", enabeld = false },
+  {
+    "folke/tokyonight.nvim",
+    enabled = false,
+    opts = {
+      transparent = true,
+      styles = {
+        sidebars = "transparent",
+        floats = "transparent",
+      },
+    },
+  },
+  {
+    "catppuccin/nvim",
+    enabled = false,
+    opts = {
+      transparent_background = true,
+      float = {
+        transparent = true,
+      },
+    },
+  },
+  {
+    "rose-pine/neovim",
+    enabled = true,
+    config = function()
+      require("rose-pine").setup({
+        styles = {
+          transparency = true,
+        },
+      })
+    end,
+  },
   {
     "rebelot/kanagawa.nvim",
-    enabled = true,
+    enabled = false,
     opts = {
       transparent = true,
     },
@@ -15,7 +41,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "kanagawa",
+      colorscheme = "rose-pine",
     },
   },
 }
