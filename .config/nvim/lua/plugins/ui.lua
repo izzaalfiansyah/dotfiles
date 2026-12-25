@@ -11,6 +11,23 @@ return {
   },
 
   {
+    "nvim-neo-tree/neo-tree.nvim",
+    opts = {
+      window = {
+        width = 35,
+        auto_expand_width = false,
+      },
+      filesystem = {
+        filtered_items = {
+          visible = true,
+          hide_dotfiles = false,
+          hide_gitignored = false,
+        },
+      },
+    },
+  },
+
+  {
     "folke/noice.nvim",
     enabled = false,
   },

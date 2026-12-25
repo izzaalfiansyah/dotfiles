@@ -3,6 +3,6 @@
 -- Add any additional options here
 
 vim.opt.relativenumber = false
-vim.opt.number = false
+vim.opt.number = true
 vim.opt.wrap = true
 vim.opt.linebreak = true
