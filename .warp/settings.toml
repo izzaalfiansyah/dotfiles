@@ -10,11 +10,11 @@ spacing = "compact"
 
 [appearance.text]
 ligature_rendering_enabled = true
-ai_font_name = "GeistMono Nerd Font"
+ai_font_name = "JetBrainsMono Nerd Font"
 notebook_font_size = 14.0
 font_size = 13.0
 match_ai_font = true
-font_name = "GeistMono Nerd Font"
+font_name = "JetBrainsMono Nerd Font"
 line_height_ratio = 1.100000023841858
 
 [appearance.blocks]

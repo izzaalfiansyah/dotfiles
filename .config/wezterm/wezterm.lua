@@ -1,24 +1,73 @@
 local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
-local scheme = "Tokyo Night"
-local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
+local scheme = "Kanagawa (Gogh)"
 
 config.color_scheme = scheme
 
-config.font_size = 13
+config.font_size = 13.5
+config.cell_width = 0.9
+config.bold_brightens_ansi_colors = false
 config.font = wezterm.font_with_fallback({
-	{ family = "GeistMono Nerd Font" },
-	{ family = "Fira Code", weight = "DemiBold" },
+	{ family = "JetBrainsMono Nerd Font", weight = "Medium" },
+	{ family = "GeistMono Nerd Font", weight = "Medium" },
+	{ family = "Fira Code", weight = "Medium" },
 })
 
+config.enable_tab_bar = true
+config.show_new_tab_button_in_tab_bar = false
+config.tab_bar_at_bottom = false
 config.window_decorations = "RESIZE"
 config.default_cwd = wezterm.home_dir
 
-config.window_background_opacity = 0.75
-config.macos_window_background_blur = 50
-config.tab_bar_at_bottom = true
+config.window_background_opacity = 0.92
+config.macos_window_background_blur = 20
 config.max_fps = 120
+
+-- Key and Mouse bindings
+config.mouse_bindings = {
+	{
+		event = { Up = { streak = 1, button = "Left" } },
+		mods = "CTRL",
+		action = wezterm.action.OpenLinkAtMouseCursor,
+	},
+}
+
+config.keys = {
+	{
+		key = "d",
+		mods = "CMD",
+		action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }),
+	},
+	{
+		key = "D",
+		mods = "CMD",
+		action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }),
+	},
+	{
+		key = "LeftArrow",
+		mods = "CTRL|ALT",
+		action = wezterm.action.ActivatePaneDirection("Left"),
+	},
+	{
+		key = "RightArrow",
+		mods = "CTRL|ALT",
+		action = wezterm.action.ActivatePaneDirection("Right"),
+	},
+	{
+		key = "UpArrow",
+		mods = "CTRL|ALT",
+		action = wezterm.action.ActivatePaneDirection("Up"),
+	},
+	{
+		key = "DownArrow",
+		mods = "CTRL|ALT",
+		action = wezterm.action.ActivatePaneDirection("Down"),
+	},
+}
+
+-- Tabline
+local tabline = wezterm.plugin.require("https://github.com/michaelbrusegard/tabline.wez")
 
 tabline.setup({
 	options = {
@@ -40,129 +89,22 @@ tabline.setup({
 		},
 	},
 	sections = {
-		tabline_a = { "window" },
-		tabline_b = { "" },
-		tabline_c = { "" },
+		tabline_a = { "workspace" },
+		tabline_b = { " " },
+		tabline_c = { " " },
 		tab_active = {
 			"index",
-			{ "process", padding = { left = 0, right = 1 } },
-			"|",
-			"cwd",
-		},
-		tab_inactive = {
-			"index",
 			{ "cwd", padding = { left = 0, right = 1 } },
+			"-",
+			{ "process", padding = { left = 1, right = 0 } },
 		},
+		tab_inactive = { "index", { "cwd", padding = { left = 0, right = 1 } } },
 		tabline_x = { "ram", "cpu" },
 		tabline_y = { "datetime", "battery" },
 		tabline_z = { "domain" },
 	},
 	extensions = {},
 })
-
 tabline.apply_to_config(config)
-
-config.window_padding = {
-	left = 6,
-	right = 6,
-	top = 6,
-	bottom = 3,
-}
-
-config.mouse_bindings = {
-	{
-		event = { Up = { streak = 1, button = "Left" } },
-		mods = "CTRL",
-		action = wezterm.action.OpenLinkAtMouseCursor,
-	},
-}
-
-config.keys = {
-	{
-		key = "Enter",
-		mods = "SHIFT",
-		action = wezterm.action.SendString("\x1b[200~\n\x1b[201~"),
-	},
-}
-
--- config.keys = {
--- 	-- Split pane horizontal
--- 	{
--- 		key = "|",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.SplitHorizontal({ domain = "CurrentPaneDomain" }),
--- 	},
---
--- 	-- Split pane vertical
--- 	{
--- 		key = "_",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.SplitVertical({ domain = "CurrentPaneDomain" }),
--- 	},
---
--- 	-- Move between panes
--- 	{
--- 		key = "LeftArrow",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Left"),
--- 	},
--- 	{
--- 		key = "RightArrow",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Right"),
--- 	},
--- 	{
--- 		key = "UpArrow",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Up"),
--- 	},
--- 	{
--- 		key = "DownArrow",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Down"),
--- 	},
--- 	{
--- 		key = "h",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Left"),
--- 	},
--- 	{
--- 		key = "l",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Right"),
--- 	},
--- 	{
--- 		key = "k",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Up"),
--- 	},
--- 	{
--- 		key = "j",
--- 		mods = "ALT",
--- 		action = wezterm.action.ActivatePaneDirection("Down"),
--- 	},
---
--- 	-- Resizing panes
--- 	{
--- 		key = "LeftArrow",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.AdjustPaneSize({ "Left", 2 }),
--- 	},
--- 	{
--- 		key = "RightArrow",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.AdjustPaneSize({ "Right", 2 }),
--- 	},
--- 	{
--- 		key = "UpArrow",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.AdjustPaneSize({ "Up", 1 }),
--- 	},
--- 	{
--- 		key = "DownArrow",
--- 		mods = "ALT|SHIFT",
--- 		action = wezterm.action.AdjustPaneSize({ "Down", 1 }),
--- 	},
--- }
 
 return config

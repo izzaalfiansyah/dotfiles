@@ -1,5 +1,5 @@
 # See the full configuration reference: https://rioterm.com/docs/config
-theme = "tokyonight"
+theme = "kanagawa"
 copy-on-select = true
 option-as-alt = "left"
 
@@ -11,7 +11,7 @@ trail-cursor = true
 
 [fonts]
 size = 13.5
-family = "GeistMono Nerd Font"
+family = "JetBrainsMono Nerd Font"
 features = []
 use-drawable-chars = true
 symbol-map = []
