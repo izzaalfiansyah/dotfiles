@@ -1,0 +1,20 @@
+{
+  "layouts": {
+    "main": {
+      "pane_gaps": "12",
+      "sidebar_button": "hide"
+    }
+  },
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "font_size": 13,
+  "font_weight": 400,
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 0.9,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1
+}

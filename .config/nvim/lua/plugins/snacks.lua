@@ -16,6 +16,10 @@ return {
            ]],
         },
       },
+      image = {
+        enabled = true,
+        force = true,
+      },
       picker = {
         sources = {
           explorer = {
